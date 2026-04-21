@@ -9,11 +9,11 @@ RUN npm run build
 FROM php:8.3-fpm-alpine
 RUN apk add --no-cache \
     libpng-dev libjpeg-turbo-dev freetype-dev libzip-dev \
-    zip unzip git curl oniguruma-dev libxml2-dev icu-dev
+    zip unzip git curl oniguruma-dev libxml2-dev icu-dev sqlite-dev
 
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install -j$(nproc) \
-    pdo_mysql mbstring exif pcntl bcmath gd zip intl opcache dom xml
+    pdo_mysql mysqli pdo_sqlite mbstring exif pcntl bcmath gd zip intl opcache dom xml
 
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www
